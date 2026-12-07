@@ -1,201 +1,207 @@
-@use 'sass:color';
+@use "sass:color";
 @use "sass:math";
 
 :root {
-  --text: black;
-  --backPage: hsl(0 0% 91%);
-  --back1: hsl(0 0% 99%);
-  --back1H: hsl(0 0% 89%);
-  --back1A: hsl(0 0% 84%);
-  --shadow1: hsla(0 0% 0% / 0.533) 0px 1px 0px;
-  --shadow2: rgba(0 0 0 / 0.25) 0 1px 2px;
-  --shadow3: rgba(0 0 0 / 0.75) 0 0 2px;
-  --border: #00000033;
+	--text: black;
+	--backPage: hsl(0 0% 91%);
+	--back1: hsl(0 0% 99%);
+	--back1H: hsl(0 0% 89%);
+	--back1A: hsl(0 0% 84%);
+	--shadow1: hsla(0 0% 0% / 0.533) 0px 1px 0px;
+	--shadow2: rgba(0 0 0 / 0.25) 0 1px 2px;
+	--shadow3: rgba(0 0 0 / 0.75) 0 0 2px;
+	--border: #00000033;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --text: hsl(0 0% 90%);
-    --backPage: hsl(0 0% 8%);
-    --back1: hsl(0 0% 12%);
-    --back1H: hsl(0 0% 18%);
-    --back1A: hsl(0 0% 22%);
-    --shadow1: hsla(0 0% 0% / 0.7) 0px 1px 0px;
-    --shadow2: rgba(0 0 0 / 0.4) 0 1px 2px;
-    --shadow3: rgba(0 0 0 / 0.9) 0 0 2px;
-    --border: #ffffff22;
-  }
+	:root {
+		--text: hsl(0 0% 90%);
+		--backPage: hsl(0 0% 8%);
+		--back1: hsl(0 0% 12%);
+		--back1H: hsl(0 0% 18%);
+		--back1A: hsl(0 0% 22%);
+		--shadow1: hsla(0 0% 0% / 0.7) 0px 1px 0px;
+		--shadow2: rgba(0 0 0 / 0.4) 0 1px 2px;
+		--shadow3: rgba(0 0 0 / 0.9) 0 0 2px;
+		--border: #ffffff22;
+	}
 }
 
 html {
-  background: var(--backPage);
+	background: var(--backPage);
 }
 
 body {
-  margin: 0;
-  font: 14px/1.5 Arial, Liberation Sans, system-ui;
-  color: var(--text);
+	margin: 0;
+	font:
+		14px / 1.5 Arial,
+		Liberation Sans,
+		system-ui;
+	color: var(--text);
 }
 
 main {
-  padding: 0 8px;
-  overflow: hidden;
+	padding: 0 8px;
+	overflow: hidden;
 }
 
 p,
 .ent {
-  margin: 0 0 8px;
+	margin: 0 0 8px;
 }
 
 @for $i from 1 through 6 {
-  #content h#{$i} {
-    // schnasty
-    font-size: #{math.round((2 - 0.5 * math.div(math.log($i + 1), math.log(2))) * 100) * 0.01}em; 
-    margin: 0 0 8px;
-  }
+	#content h#{$i} {
+		// schnasty
+		font-size: #{math.round(
+			(2 - 0.5 * math.div(math.log($i + 1), math.log(2))) * 100
+		) *
+			0.01}em;
+		margin: 0 0 8px;
+	}
 }
 
 h1 {
- margin: 2px 0 0;
+	margin: 2px 0 0;
 }
 
 .ent:first-child {
-  margin: 6px 0 8px;
+	margin: 6px 0 8px;
 }
 
 a {
-  color: var(--accent);
-  text-decoration-style: dotted;
+	color: var(--accent);
+	text-decoration-style: dotted;
 
-  &:hover {
-    color: var(--accentH);
-  }
+	&:hover {
+		color: var(--accentH);
+	}
 }
 
 img {
-  width: 100%;
-  height: auto;
+	width: 100%;
+	height: auto;
 
-  main & {
-    box-shadow: var(--shadow2);
-  }
+	main & {
+		box-shadow: var(--shadow2);
+	}
 }
 
 container {
-  display: flex;
-  max-width: 720px;
-  min-height: 100svh;
-  background: var(--back1);
-  margin: 0 auto;
-  box-shadow: rgba(0 0 0 / 0.35) 0 0 6px;
+	display: flex;
+	max-width: 720px;
+	min-height: 100svh;
+	background: var(--back1);
+	margin: 0 auto;
+	box-shadow: rgba(0 0 0 / 0.35) 0 0 6px;
 }
 
 main {
-  display: flex;
-  flex-direction: column;
-  flex: 1 0;
+	display: flex;
+	flex-direction: column;
+	flex: 1 0;
 }
 
 sidebar {
-  width: 160px;
-  border-right: 1px solid var(--border);
-  overflow: hidden;
-  position: relative;
+	width: 160px;
+	border-right: 1px solid var(--border);
+	overflow: hidden;
+	position: relative;
 
-  ul {
-    margin: 0;
-    padding: 0;
-  }
+	ul {
+		margin: 0;
+		padding: 0;
+	}
 
-  li {
-    padding: 6px 8px;
-    border: 1px solid var(--border);
-    border-width: 0 0 1px;
+	li {
+		padding: 6px 8px;
+		border: 1px solid var(--border);
+		border-width: 0 0 1px;
 
-    &:hover {
-      background: var(--back1H);
-    }
+		&:hover {
+			background: var(--back1H);
+		}
 
-    &:active {
-      background: var(--back1A);
-    }
-  }
+		&:active {
+			background: var(--back1A);
+		}
+	}
 
-  @media(max-width: 640px) {
-    width: 120px;
-  }
+	@media (max-width: 640px) {
+		width: 120px;
+	}
 }
 
 #genTime {
-  opacity: 0.35;
-  font-size: 0.75em;
-  display: flex;
-  justify-content: center;
-  text-align: center;
-  margin: 8px;
+	opacity: 0.35;
+	font-size: 0.75em;
+	display: flex;
+	justify-content: center;
+	text-align: center;
+	margin: 8px;
 }
 
 #sideLogo {
-  aspect-ratio: 1/1;
-  background: var(--accent);
-  color: #fff;
+	aspect-ratio: 1 / 1;
+	background: var(--accent);
+	color: #fff;
 }
 
 #wmark {
-  position: absolute;
-  width: 100%;
-  color: white;
-  // alpha number is hyperspecific but here's the thing
-  // i love yakshaving my visuals based on values
-  background: rgba(0 0 0 / 0.575);
-  opacity: 0;
-  text-shadow: var(--shadow1);
-  padding: 4px 6px;
-  box-sizing: border-box;
-  box-shadow: var(--shadow2);
-  transition: opacity 0.25s cubic-bezier(0.19, 1, 0.22, 1);
+	position: absolute;
+	width: 100%;
+	color: white;
+	// alpha number is hyperspecific but here's the thing
+	// i love yakshaving my visuals based on values
+	background: rgba(0 0 0 / 0.575);
+	opacity: 0;
+	text-shadow: var(--shadow1);
+	padding: 4px 6px;
+	box-sizing: border-box;
+	box-shadow: var(--shadow2);
+	transition: opacity 0.25s cubic-bezier(0.19, 1, 0.22, 1);
 
-  a {
-    color: #fff;
-  }
+	a {
+		color: #fff;
+	}
 }
 
 #slCont {
-  box-shadow: var(--shadow3);
+	box-shadow: var(--shadow3);
 }
 
 #slCont,
 #fiCont {
-  display: flex;
-  position: relative;
+	display: flex;
+	position: relative;
 
-  &:hover #wmark {
-    opacity: 1;
-  }
+	&:hover #wmark {
+		opacity: 1;
+	}
 }
 
 // for blags
 
 #fiCont {
-  margin: 8px 0 0;
+	margin: 8px 0 0;
 }
 
 #feature {
-  aspect-ratio: 3/2;
-  object-fit: cover;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
 }
 
 header {
-  display: flex;
-  flex-direction: column;
-  margin: 0 0 8px;
+	display: flex;
+	flex-direction: column;
+	margin: 0 0 8px;
 }
 
 .small {
-  font-size: 0.75em;
+	font-size: 0.75em;
 }
 
 ol {
-  padding-left: 30px;
-  margin: 6px 0;
+	padding-left: 30px;
+	margin: 6px 0;
 }

@@ -1,0 +1,49 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+	"vcs": {
+		"enabled": true,
+		"clientKind": "git",
+		"useIgnoreFile": true
+	},
+	"files": {
+		"includes": ["**", "!!**/dist"]
+	},
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "tab",
+		"includes": ["**", "!**/*.md"]
+	},
+	"linter": {
+		"enabled": true,
+		"includes": ["**", "!**/*.astro"],
+		"rules": {
+			"a11y": {
+				"useAnchorContent": "off",
+				"noSvgWithoutTitle": "off"
+			},
+			"correctness": {
+				"noUnknownTypeSelector": "off"
+			}
+		}
+	},
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "double"
+		}
+	},
+	"assist": {
+		"enabled": false
+	},
+	"overrides": [
+		{
+			"includes": ["**/*.scss"],
+			"linter": {
+				"rules": {
+					"style": {
+						"noDescendingSpecificity": "off"
+					}
+				}
+			}
+		}
+	]
+}
