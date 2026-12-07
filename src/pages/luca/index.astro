@@ -14,7 +14,7 @@ const posts = (await getCollection("lucaPosts")).sort(
       <a href={`/luca/posts/${post.id}/`}>
         <span>{post.data.title}</span>
       </a>
-      <span>&middot;</span>
+      {" "}<span>&middot;</span>{" "}
       <time datetime={post.data.date.toISOString()}>
         {formatDate(post.data.date)}
       </time>
