@@ -197,6 +197,49 @@ header {
 	margin: 0 0 8px;
 }
 
+details {
+	margin: 0 0 8px;
+	border: 1px solid var(--border);
+
+	summary {
+		padding: 6px 8px;
+		background: var(--back1);
+		font-weight: 600;
+		cursor: pointer;
+
+		&:hover {
+			background: var(--back1H);
+		}
+
+		&:active {
+			background: var(--back1A);
+		}
+	}
+
+	&[open] > summary {
+		border-bottom: 1px solid var(--border);
+	}
+
+	p {
+		margin: 8px;
+	}
+}
+
+blockquote {
+	border-inline-start: 0.25em solid var(--border);
+	padding: 0 0 0 1em;
+	margin: 0;
+}
+
+.note {
+	opacity: 0.5;
+	font-weight: 400;
+}
+
+.italic {
+	font-style: italic;
+}
+
 .small {
 	font-size: 0.75em;
 }
